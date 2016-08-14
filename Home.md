@@ -1,4 +1,4 @@
-# Reference Documentation
+# Developer Documentation
 The reference documentation for GEF-Legacy, i.e. Draw2d 3.x, GEF (MVC) 3.x, as well as Zest 1.x is not maintained only. It provided in form of the **GEF Developer Guide**, which can be found in the [Eclipse Help](http://help.eclipse.org). It contains the respective Programmer's Guides as well as the API References (Javadoc) for the three components. 
 
 There is also some "unofficial" Draw2d/GEF (MVC) documentation provided by Régis Lemaire ([Part 1](https://wiki.eclipse.org/GEF_Description) & [Part 2](https://wiki.eclipse.org/GEF_Description2)).
