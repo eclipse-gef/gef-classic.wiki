@@ -23,7 +23,7 @@ For Zest 1.x, there is a set of [Zest Snippets](http://git.eclipse.org/c/gef/org
 * Chris Aniszczyk, Randy Hudson (2007): [Create an Eclipse-based application using the Graphical Editing Framework - How to get started with the GEF and other options for the graphically inclined Eclipse developer](http://www.ibm.com/developerworks/library/os-eclipse-gef11), IBM developerWorks article
 * Jean Charles Mammana (2007): [Online GEF tutorial (French)](http://www.psykokwak.com/blog/index.php/?q=gef)
 * Boris Bokowski (2005): [Online GEF tutorial (German)](http://www.eclipseteam.de/wiki/bin/view/Public/EclipseGef)
-* William Moore, David Dean, Anna Gerber, Gunnar Wagenknecht, Philippe Vanderheyden (2004): [Eclipse Development using the Graphical Editing Framework and the Eclipse Modeling Framework](http://publib-b.boulder.ibm.com/Redbooks.nsf/RedpieceAbstracts/sg246302.html?Open), IBM Redbook
+* William Moore, David Dean, Anna Gerber, Gunnar Wagenknecht, Philippe Vanderheyden (2004): [Eclipse Development using the Graphical Editing Framework and the Eclipse Modeling Framework](https://www.redbooks.ibm.com/redbooks/pdfs/sg246302.pdf), IBM Redbook
 
 # Further reading
 In addition, the following articles and talks cover GEF-Legacy.
