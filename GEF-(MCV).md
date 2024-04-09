@@ -1,5 +1,3 @@
-# GEF (MVC)
-
 GEF (MVC) is interactive model-view-controler framework, which fosters the implementation of SWT-based tree and Draw2d-based graphical editors for the Eclipse Workbench UI.
 
 ![Logic_Example](https://github.com/eclipse/gef-classic/assets/70652978/12fb697c-774e-4e02-b743-204ea2f8034b)
