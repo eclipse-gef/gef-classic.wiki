@@ -4,7 +4,7 @@ Draw2d is a layout and rendering toolkit building on top of SWT. It may be used 
 
 ![Class_Diagram_Example](https://github.com/eclipse/gef-classic/assets/70652978/4914b316-77a1-4529-98b8-b6506e62c093)
 
-## Overview
+# Overview
 
 Draw2d is a lightweight toolkit for displaying graphical components on an SWT Canvas. Lightweight means that all graphical components, which are called figures in Draw2d, are simply java objects, with no corresponding resource in the operating system.
 
