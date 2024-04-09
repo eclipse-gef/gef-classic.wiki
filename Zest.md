@@ -1,5 +1,3 @@
-# Zest
-
 Zest: The Eclipse Visualization Toolkit, is a set of visualization components built for Eclipse. The entire Zest library has been developed in SWT / Draw2D and integrates seamlessly within Eclipse because of its recognized design.
 
 ![zest_screenshot](https://github.com/eclipse/gef-classic/assets/70652978/ccd7963c-b525-4f94-81ba-acf6c1a7264d)
