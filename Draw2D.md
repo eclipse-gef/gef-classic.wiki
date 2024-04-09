@@ -13,7 +13,8 @@ A LightweightSystem associates a figure composition with an SWT Canvas. It hooks
 Figures can be composed via a parent-child relationship. Every figure has a rectangular bounds inside which it, and its children, paint. A layout manager can be used to place children based on their index and/or constraint. Figures can be updated in ways which affect their appearance or size, and the update manager ensures that only one layout occurs, followed by a repaint of only the region which was updated.
 
 Any type of diagram, document, or drawing can be easily constructed and efficiently updated by combining the provided figure and layout implementations along with the use of custom figures or layouts when needed.
-Features
+
+# Features
 
 - Efficient layout and rendering support
 - Various figure and layout implementations
