@@ -13,7 +13,7 @@ For GEF (MVC) 3.x, there are four deployed reference examples, which can (in add
 * Text Editor Example
 
 Besides, there are the following, not officially maintained examples (which are also not bundled with the GEF SDK, but can as well be accessed via the GEF source code repository):
-* Directed Graph Example ([Part 1](http://www.eclipse.org/gef/reference/digraph1.php) and [Part 2](http://www.eclipse.org/gef/reference/digraph2.php)) by Anthony Hunter.
+* Directed Graph Example ([Part 1](https://github.com/eclipse/gef-classic/wiki/Directed-Graph-Example-(Digraph1)) and [Part 2](https://github.com/eclipse/gef-classic/wiki/Directed-Graph-Example-(Digraph2))) by Anthony Hunter.
 
 For Zest 1.x, there is a set of [Zest Snippets](http://git.eclipse.org/c/gef/org.eclipse.gef.git/tree/org.eclipse.zest.tests/src/org/eclipse/zest/tests/swt) to demonstrate the usage of the Zest component. There is also a PDE incubator component which may serve as a demonstration example for Zest, the [Plug-in Dependency Visualization](http://www.eclipse.org/pde/incubator/dependency-visualization/index.php).
 
