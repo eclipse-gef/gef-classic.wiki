@@ -1,6 +1,4 @@
-# Graphical Editing Framework (GEF) Directed Graph Example (Digraph1)
-
-## Getting the source for the example
+# Getting the source for the example
 
 [A team project set file for the digraph1 example is here](http://www.eclipse.org/gef/reference/digraph1.psf). Download the team project set file and do the following to import the plug-in project into your workspace.
 
@@ -11,41 +9,41 @@
 
 The example was created with [Eclipse 3.3](http://download.eclipse.org/downloads) and [GEF 3.3](http://download.eclipse.org/tools/gef/downloads)
 
-## Basic Graphical Editor
+# Basic Graphical Editor
 
 The main objective of the digraph1 example was to provide a simple graphical editor that demonstrates GEF's Model-View-Controller (MVC) architecture. This first directed graph example is as simple as it gets.
 
 ![digraph1_editor](https://github.com/eclipse/gef-classic/assets/70652978/05d61108-61ff-49c1-812a-55c8645d496c)
 
-### Model
+## Model
 
 The model is a simple graph ( _Digraph1Graph_ ) with a number of nodes ( _Digraph1Node_ ). In this simple example the graph has a fixed number of nodes and a fixed location for each node in the graph.
 
-### Figure
+## Figure
 
 We define the view to display the graph using figures. The figure for the graph is simply a  _FreeformLayer_ . Each node figure is a  _Digraph1NodeFigure_ .
 
-### EditPart
+## EditPart
 
 We bridge the model and view with the controller, or EditPart. We have an EditPart for the graph and each node ( _Digraph1GraphEditPart_  and  _Digraph1NodeEditPart_ ).
 
-### Factory
+## Factory
 
 The graphical viewer has an edit part factory ( _Digraph1EditPartFactory_ ) to create new EditParts for the example.
 
-### Policy
+## Policy
 
 We make use of a  _XYLayoutEditPolicy_  to place the nodes on the graph ( _Digraph1XYLayoutEditPolicy_ ).
 
-### Editor
+## Editor
 
 Finally, we use an editor with no editing functionality to display the graphical viewer ( _Digraph1GraphicalEditor_ ).
 
-### Opening the Example Editor
+## Opening the Example Editor
 
 The graph example editor opens for any file with the digraph1 file extension. So we need a project and file in the workspace to open the editor. First, create a new project resource  _File > New > Project_ . Then a new file resource, such as file.digraph1 using  _File > New > File_ . After creating the file, the  _Directed Graph Example Editor_  will open.
 
-## Graphical View
+# Graphical View
 
 Most frequently, GEF is used to graphically display your model in an Eclipse editor. However, GEF's viewers can also be used in views, dialogs, or just about anywhere you can place a control.
 
@@ -56,7 +54,7 @@ The digraph1 example hosts the same content from the editor in a view. The code 
 
 To open the view, select  _Window > Show View > Other_  and select the  _Directed Graph Example View_  from the  _Other_  category.
 
-## Graphical Editor in a RCP Application
+# Graphical Editor in a RCP Application
 
 The  _org.eclipse.gef.examples.digraph1.rcp package_  provides the four classes required to put the graphical editor in a RCP application.
 
