@@ -1,7 +1,7 @@
 # Developer Documentation
-The reference documentation for GEF-Legacy, i.e. Draw2d 3.x, GEF (MVC) 3.x, as well as Zest 1.x is not maintained only. It provided in form of the **GEF Developer Guide**, which can be found in the [Eclipse Help](http://help.eclipse.org). It contains the respective Programmer's Guides as well as the API References (Javadoc) for the three components. 
+The reference documentation for GEF-Classic, i.e. Draw2d 3.x, GEF (MVC) 3.x, as well as Zest 1.x is not maintained only. It provided in form of the **GEF Developer Guide**, which can be found in the [Eclipse Help](http://help.eclipse.org). It contains the respective Programmer's Guides as well as the API References (Javadoc) for the three components. 
 
-There is also some "unofficial" Draw2d/GEF (MVC) documentation provided by Régis Lemaire ([Part 1](https://wiki.eclipse.org/GEF_Description) & [Part 2](https://wiki.eclipse.org/GEF_Description2)).
+There is also some "unofficial" Draw2d/GEF (MVC) documentation provided by Régis Lemaire ([Part 1](https://github.com/eclipse/gef-classic/blob/master/docs/GEF_Description.md) & [Part 2](https://github.com/eclipse/gef-classic/blob/master/docs/GEF_Description2.md)).
 
 # Examples
 For Draw2d 3.x, there are a couple of [undeployed examples](http://nyssen.blogspot.com/2010/12/draw2d-examples-hidden-treasure.html) that demonstrate usage of the API.
@@ -26,7 +26,7 @@ For Zest 1.x, there is a set of [Zest Snippets](http://git.eclipse.org/c/gef/org
 * William Moore, David Dean, Anna Gerber, Gunnar Wagenknecht, Philippe Vanderheyden (2004): [Eclipse Development using the Graphical Editing Framework and the Eclipse Modeling Framework](https://www.redbooks.ibm.com/redbooks/pdfs/sg246302.pdf), IBM Redbook
 
 # Further reading
-In addition, the following articles and talks cover GEF-Legacy.
+In addition, the following articles and talks cover GEF-Classic.
 
 * Ryan Wang (2013): [Simple Example to Demonstrate GEF MVC](http://www.programcreek.com/2013/03/eclipse-gef-tutorial/)
 * Paul Bilnoski (2010): [Notes for Starting Out with Eclipse GEF](http://pbwhiteboard.blogspot.com/2010/12/notes-for-starting-out-with-eclipse-gef.html)
