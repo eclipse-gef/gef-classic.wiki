@@ -118,17 +118,12 @@ LayoutFilter filter = new LayoutFilter() {
 
 ### Custom Layouts
 
-To define custom layouts, instead of extending *AbstractLayoutAlgorithm*
-implement *LayoutAlgorithm* (see example below and full code in
+The *AbstractLayoutAlgorithm* class which was previously used to implement Zest 1.x layout algorithms is now used to implement Zest 2.x layout algorithms.  (see example below and full code in
 [CustomLayout.java](https://github.com/eclipse/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/swt/CustomLayout.java)
 in the examples bundle).
 
 ```java
-LayoutAlgorithm layoutAlgorithm = new LayoutAlgorithm() {
-  private LayoutContext context;
-  public void setLayoutContext(LayoutContext context) {
-    this.context = context;
-  }
+LayoutAlgorithm layoutAlgorithm = new AbstractLayoutAlgorithm() {
   public void applyLayout(boolean clean) {
     EntityLayout[] entitiesToLayout = context.getEntities();
     int totalSteps = entitiesToLayout.length;
@@ -143,6 +138,10 @@ LayoutAlgorithm layoutAlgorithm = new LayoutAlgorithm() {
   }
 };
 ```
+
+### Compatibility Mode
+
+In order to ease the transition from Zest 1.x based layout algorithms to Zest 2.x, the current version comes with a "legacy" mode that also supports the use of previously implemented algorithms. To use them, the layout algorithms need to be adapted to extend *AbstractLayoutAlgorithm.Zest1* instead of *AbstractLayoutAlgorithm*. Similar subclasses exist for existing algorithms (GridLayoutAlgorithm, SpringLayoutAlgorithm, etc...). Note that this mode will be removed in a future release.
 
 ### Connection Style Providers
 
