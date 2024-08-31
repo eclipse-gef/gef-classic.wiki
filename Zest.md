@@ -141,7 +141,7 @@ LayoutAlgorithm layoutAlgorithm = new AbstractLayoutAlgorithm() {
 
 ### Compatibility Mode
 
-In order to ease the transition from Zest 1.x based layout algorithms to Zest 2.x, the current version comes with a "legacy" mode that also supports the use of previously implemented algorithms. To use them, the layout algorithms need to be adapted to extend *AbstractLayoutAlgorithm.Zest1* instead of *AbstractLayoutAlgorithm*. Similar subclasses exist for existing algorithms (GridLayoutAlgorithm, SpringLayoutAlgorithm, etc...). Note that this mode will be removed in a future release.
+In order to ease the transition from Zest 1.x based layout algorithms to Zest 2.x, Zest comes with a "legacy" mode that also supports the use of previously implemented algorithms. To use them, the layout algorithms need to be adapted to extend *AbstractLayoutAlgorithm.Zest1* instead of *AbstractLayoutAlgorithm*. Similar subclasses exist for common algorithms (GridLayoutAlgorithm, SpringLayoutAlgorithm, etc...). Note that this mode will be removed in a future release.
 
 ### Connection Style Providers
 
