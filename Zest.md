@@ -140,9 +140,9 @@ LayoutAlgorithm layoutAlgorithm = new AbstractLayoutAlgorithm() {
 
 The layout algorithm no longer receives the current nodes and connections as arguments and instead has to get them from the layout context. This variable is automatically set for the `AbstractLayoutAlgorithm` and can be accessed via the protected `context` field.
 
-Instead of the `LayoutEntity` and `LayoutRelationship`, one now has to use the [EntityLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/EntityLayout.java) and [ConnectionLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/ConnectionLayout.java), respectively. By default, the layout algorithm will be called for (almost) every event.
+Instead of the `LayoutEntity` and `LayoutRelationship`, one now has to use the [EntityLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/EntityLayout.java) and [ConnectionLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/ConnectionLayout.java), respectively.
 
-The user can decide whether the layout needs to be re-calculated by checking the `clean` flag or alternatively disable it via `setDynamicLayout()` in the Zest [Graph](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.core/src/org/eclipse/zest/core/widgets/Graph.java).
+By default, the layout algorithm will be called for (almost) every event. The user can decide whether the layout needs to be re-calculated by checking the `clean` flag or alternatively disable it via `setDynamicLayout()` in the Zest [Graph](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.core/src/org/eclipse/zest/core/widgets/Graph.java).
 
 ### Compatibility Mode
 
