@@ -1,6 +1,6 @@
 Zest: The Eclipse Visualization Toolkit, is a set of visualization components built for Eclipse. The entire Zest library has been developed in SWT / Draw2D and integrates seamlessly within Eclipse because of its recognized design.
 
-![zest_screenshot](https://github.com/eclipse/gef-classic/assets/70652978/ccd7963c-b525-4f94-81ba-acf6c1a7264d)
+![zest_screenshot](https://github.com/eclipse-gef/gef-classic/assets/70652978/ccd7963c-b525-4f94-81ba-acf6c1a7264d)
 
 # Overview
 
@@ -12,7 +12,7 @@ The Zest project also contains a graph layout package which can be used independ
 
 Zest is a visualization toolkit with a growing number of viewers (Static Graph Viewer), all of which aim to be easy to program against. We are actively looking for new visualizations to include in the toolkit.
 
-![zest_screen1](https://github.com/eclipse/gef-classic/assets/70652978/be2e7938-c77b-498c-aeef-aea63a942f30)
+![zest_screen1](https://github.com/eclipse-gef/gef-classic/assets/70652978/be2e7938-c77b-498c-aeef-aea63a942f30)
 
 The Zest graph layout package provides the following layout algorithms:
 
@@ -97,7 +97,7 @@ changes are required.
 Instead of *org.eclipse.zest.layouts.Filter* use
 *org.eclipse.zest.core.widgets.LayoutFilter* (see example below and full
 code in
-[GraphSnippet8.java](https://github.com/eclipse/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/swt/GraphSnippet8.java)
+[GraphSnippet8.java](https://github.com/eclipse-gef/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/swt/GraphSnippet8.java)
 in the examples bundle).
 
 ```java
@@ -119,7 +119,7 @@ LayoutFilter filter = new LayoutFilter() {
 ### Custom Layouts
 
 The *AbstractLayoutAlgorithm* class which was previously used to implement Zest 1.x layout algorithms is now used to implement Zest 2.x layout algorithms.  (see example below and full code in
-[CustomLayout.java](https://github.com/eclipse/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/swt/CustomLayout.java)
+[CustomLayout.java](https://github.com/eclipse-gef/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/swt/CustomLayout.java)
 in the examples bundle).
 
 ```java
@@ -140,9 +140,9 @@ LayoutAlgorithm layoutAlgorithm = new AbstractLayoutAlgorithm() {
 
 The layout algorithm no longer receives the current nodes and connections as arguments and instead has to get them from the layout context. This variable is automatically set for the `AbstractLayoutAlgorithm` and can be accessed via the protected `context` field.
 
-Instead of the `LayoutEntity` and `LayoutRelationship`, one now has to use the [EntityLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/EntityLayout.java) and [ConnectionLayout](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/ConnectionLayout.java), respectively.
+Instead of the `LayoutEntity` and `LayoutRelationship`, one now has to use the [EntityLayout](https://github.com/eclipse-gef/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/EntityLayout.java) and [ConnectionLayout](https://github.com/eclipse-gef/gef-classic/blob/master/org.eclipse.zest.layouts/src/org/eclipse/zest/layouts/interfaces/ConnectionLayout.java), respectively.
 
-By default, the layout algorithm will be called for (almost) every event. The user can decide whether the layout needs to be re-calculated by checking the `clean` flag or alternatively disable it via `setDynamicLayout()` in the Zest [Graph](https://github.com/eclipse/gef-classic/blob/master/org.eclipse.zest.core/src/org/eclipse/zest/core/widgets/Graph.java).
+By default, the layout algorithm will be called for (almost) every event. The user can decide whether the layout needs to be re-calculated by checking the `clean` flag or alternatively disable it via `setDynamicLayout()` in the Zest [Graph](https://github.com/eclipse-gef/gef-classic/blob/master/org.eclipse.zest.core/src/org/eclipse/zest/core/widgets/Graph.java).
 
 ### Compatibility Mode
 
@@ -154,5 +154,5 @@ The *IConnectionStyleProvider* and *IEntityConnectionStyleProvider*
 interfaces now contain *getRouter* methods returning an
 *org.eclipse.draw2d.ConnectionRouter*. Return *null* for the default
 router. See
-[ManhattanLayoutJFaceSnippet.java](https://github.com/eclipse/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/jface/ManhattanLayoutJFaceSnippet.java)
+[ManhattanLayoutJFaceSnippet.java](https://github.com/eclipse-gef/gef-classic/tree/master/org.eclipse.zest.examples/src/org/eclipse/zest/examples/jface/ManhattanLayoutJFaceSnippet.java)
 in the examples bundle.
