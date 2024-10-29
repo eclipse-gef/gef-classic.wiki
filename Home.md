@@ -1,7 +1,7 @@
 # Developer Documentation
 The reference documentation for GEF-Classic, i.e. Draw2d 3.x, GEF (MVC) 3.x, as well as Zest 1.x is not maintained only. It provided in form of the **GEF Developer Guide**, which can be found in the [Eclipse Help](http://help.eclipse.org). It contains the respective Programmer's Guides as well as the API References (Javadoc) for the three components. 
 
-There is also some "unofficial" Draw2d/GEF (MVC) documentation provided by Régis Lemaire ([Part 1](https://github.com/eclipse/gef-classic/blob/master/docs/GEF_Description.md) & [Part 2](https://github.com/eclipse/gef-classic/blob/master/docs/GEF_Description2.md)).
+There is also some "unofficial" Draw2d/GEF (MVC) documentation provided by Régis Lemaire ([Part 1](https://github.com/eclipse-gef/gef-classic/blob/master/docs/GEF_Description.md) & [Part 2](https://github.com/eclipse-gef/gef-classic/blob/master/docs/GEF_Description2.md)).
 
 # Examples
 For Draw2d 3.x, there are a couple of [undeployed examples](http://nyssen.blogspot.com/2010/12/draw2d-examples-hidden-treasure.html) that demonstrate usage of the API.
@@ -13,7 +13,7 @@ For GEF (MVC) 3.x, there are four deployed reference examples, which can (in add
 * Text Editor Example
 
 Besides, there are the following, not officially maintained examples (which are also not bundled with the GEF SDK, but can as well be accessed via the GEF source code repository):
-* Directed Graph Example ([Part 1](https://github.com/eclipse/gef-classic/wiki/Directed-Graph-Example-(Digraph1)) and [Part 2](https://github.com/eclipse/gef-classic/wiki/Directed-Graph-Example-(Digraph2))) by Anthony Hunter.
+* Directed Graph Example ([Part 1](https://github.com/eclipse-gef/gef-classic/wiki/Directed-Graph-Example-(Digraph1)) and [Part 2](https://github.com/eclipse-gef/gef-classic/wiki/Directed-Graph-Example-(Digraph2))) by Anthony Hunter.
 
 For Zest 1.x, there is a set of [Zest Snippets](http://git.eclipse.org/c/gef/org.eclipse.gef.git/tree/org.eclipse.zest.tests/src/org/eclipse/zest/tests/swt) to demonstrate the usage of the Zest component. There is also a PDE incubator component which may serve as a demonstration example for Zest, the [Plug-in Dependency Visualization](http://www.eclipse.org/pde/incubator/dependency-visualization/index.php).
 
