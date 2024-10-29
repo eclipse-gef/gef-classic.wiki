@@ -1,6 +1,6 @@
 Draw2d is a layout and rendering toolkit building on top of SWT. It may be used standalone (outside of Eclipse) or in combination with the GEF or Zest component.
 
-![Class_Diagram_Example](https://github.com/eclipse/gef-classic/assets/70652978/4914b316-77a1-4529-98b8-b6506e62c093)
+![Class_Diagram_Example](https://github.com/eclipse-gef/gef-classic/assets/70652978/4914b316-77a1-4529-98b8-b6506e62c093)
 
 # Overview
 
