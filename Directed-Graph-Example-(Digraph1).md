@@ -13,7 +13,7 @@ The example was created with [Eclipse 3.3](http://download.eclipse.org/downloads
 
 The main objective of the digraph1 example was to provide a simple graphical editor that demonstrates GEF's Model-View-Controller (MVC) architecture. This first directed graph example is as simple as it gets.
 
-![digraph1_editor](https://github.com/eclipse/gef-classic/assets/70652978/05d61108-61ff-49c1-812a-55c8645d496c)
+![digraph1_editor](https://github.com/eclipse-gef/gef-classic/assets/70652978/05d61108-61ff-49c1-812a-55c8645d496c)
 
 ## Model
 
@@ -49,7 +49,7 @@ Most frequently, GEF is used to graphically display your model in an Eclipse edi
 
 The digraph1 example hosts the same content from the editor in a view. The code in the  _Digraph1GraphicalView_  is exactly like the content in the GraphicalEditor.
 
-![digraph1_view](https://github.com/eclipse/gef-classic/assets/70652978/619a074f-911a-4b5c-954c-f3a348a580a8)
+![digraph1_view](https://github.com/eclipse-gef/gef-classic/assets/70652978/619a074f-911a-4b5c-954c-f3a348a580a8)
 
 
 To open the view, select  _Window > Show View > Other_  and select the  _Directed Graph Example View_  from the  _Other_  category.
@@ -60,8 +60,8 @@ The  _org.eclipse.gef.examples.digraph1.rcp package_  provides the four classes 
 
 The RCP application can be directly started by running an Eclipse application from  _Run > Open Run Dialog..._  A new configuration can be created as below:
 
-![digraph1_run_rcp](https://github.com/eclipse/gef-classic/assets/70652978/c30b459f-3e63-4104-87de-77419610637b)
+![digraph1_run_rcp](https://github.com/eclipse-gef/gef-classic/assets/70652978/c30b459f-3e63-4104-87de-77419610637b)
 
 Our WorkbenchWindowAdvisor works by creating a dummy file in a project. Since our example loads from a static model, the editor opens when the RCP application starts.
 
-![digraph1_rcp](https://github.com/eclipse/gef-classic/assets/70652978/683ef3f2-972c-4228-bee6-8561f701dcbe)
+![digraph1_rcp](https://github.com/eclipse-gef/gef-classic/assets/70652978/683ef3f2-972c-4228-bee6-8561f701dcbe)
