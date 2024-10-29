@@ -13,7 +13,7 @@ The example was created with [Eclipse 3.3](http://download.eclipse.org/downloads
 
 The objective of the digraph2 example is to add connections to the digraph1 example.
 
-![digraph2_editor](https://github.com/eclipse/gef-classic/assets/70652978/ddcea841-5fe1-457a-bb69-be1296b22329)
+![digraph2_editor](https://github.com/eclipse-gef/gef-classic/assets/70652978/ddcea841-5fe1-457a-bb69-be1296b22329)
 
 ## Model
 
