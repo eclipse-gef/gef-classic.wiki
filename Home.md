@@ -18,7 +18,7 @@ Besides, there are the following, not officially maintained examples (which are 
 For Zest 1.x, there is a set of [Zest Snippets](http://git.eclipse.org/c/gef/org.eclipse.gef.git/tree/org.eclipse.zest.tests/src/org/eclipse/zest/tests/swt) to demonstrate the usage of the Zest component. There is also a PDE incubator component which may serve as a demonstration example for Zest, the [Plug-in Dependency Visualization](http://www.eclipse.org/pde/incubator/dependency-visualization/index.php).
 
 # Tutorials
-* Vainolo (2011): [Vainolo's Tutorials](http://www.vainolo.com/tutorials/gef-tutorials/), an ongoing GEF tutorial for the creation of an [http://en.wikipedia.org/wiki/Object_Process_Methodology OPM] editor.
+* Vainolo (2011): [Vainolo's Tutorials](http://www.vainolo.com/tutorials/gef-tutorials/), an ongoing GEF tutorial for the creation of an [OPM](https://en.wikipedia.org/wiki/Object_Process_Methodology) editor.
 * Lars Vogel (2009): [Eclipse Zest - Tutorial](http://www.vogella.de/articles/EclipseZest/article.html)
 * Chris Aniszczyk, Randy Hudson (2007): [Create an Eclipse-based application using the Graphical Editing Framework - How to get started with the GEF and other options for the graphically inclined Eclipse developer](http://www.ibm.com/developerworks/library/os-eclipse-gef11), IBM developerWorks article
 * Jean Charles Mammana (2007): [Online GEF tutorial (French)](http://www.psykokwak.com/blog/index.php/?q=gef)
