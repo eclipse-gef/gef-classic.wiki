@@ -80,7 +80,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [351038 - SWTGraphics.rotate should use GC data state mask to avoid rotate problems](https://bugs.eclipse.org/bugs/show_bug.cgi?id=351038)
 - [356169 - FlowUtilities.canBreakAfter(char c) always breaks on dashes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=356169)
 - [363562 - Freeform bounds and scroll bars not correct calculated if figure has negative coordinates](https://bugs.eclipse.org/bugs/show_bug.cgi?id=363562)
-- [364127 - Tooltips don't respect monitor bounds.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=364127)
+- [x] ~~[364127 - Tooltips don't respect monitor bounds.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=364127)~~ - https://github.com/eclipse-gef/gef-classic/pull/726
 - [371091 - FlowFigure#add(IFigure child, Object constraint, int index) can causes NPE because FlowContext is set too late.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=371091)
 - [373801 - Tooltip text wraps with only a period on a new line with Chinese font](https://bugs.eclipse.org/bugs/show_bug.cgi?id=373801)
 - [375694 - TextFlow: StringOutOfBoundsException](https://bugs.eclipse.org/bugs/show_bug.cgi?id=375694)
