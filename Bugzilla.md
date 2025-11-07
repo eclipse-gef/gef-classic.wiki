@@ -61,8 +61,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [268637 - invisible connectors still have bounds](https://bugs.eclipse.org/bugs/show_bug.cgi?id=268637)
 - [276481 - Make AbstractBackground an interface](https://bugs.eclipse.org/bugs/show_bug.cgi?id=276481)
 - [281246 - Draw2d Enhancement - Labeled Polylines](https://bugs.eclipse.org/bugs/show_bug.cgi?id=281246)
-- [x] ~~[281327 - Patch for DeferredUpdateManager: Replace RunnableChain by List](https://bugs.eclipse.org/bugs/show_bug.cgi?id=281327)~~
-  - https://github.com/eclipse-gef/gef-classic/pull/800
+- [x] ~~[281327 - Patch for DeferredUpdateManager: Replace RunnableChain by List](https://bugs.eclipse.org/bugs/show_bug.cgi?id=281327)~~ - https://github.com/eclipse-gef/gef-classic/pull/800
 - [284153 - Infinite loop -> DeferredUpdateManager -> performValidation <--> addInvalidFigure](https://bugs.eclipse.org/bugs/show_bug.cgi?id=284153)
 - [286630 - ScrollPane shows selection handles of selected objects even if object is not visible in viewport](https://bugs.eclipse.org/bugs/show_bug.cgi?id=286630)
 - [297462 - performance issue when creating figures](https://bugs.eclipse.org/bugs/show_bug.cgi?id=297462)
@@ -179,8 +178,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [143227 - [Tool] Tools do not update their state when the active tool changes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=143227)
 - [144842 - Page up and page down key don't work.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=144842)
 - [146109 - [Tool] AbstractConnectionCreationTool#calculateCursor should call canExecute()](https://bugs.eclipse.org/bugs/show_bug.cgi?id=146109)
-- [x] ~~[154145 - [Palette] PaletteEditPart should use JFace resource manager](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154145)~~
-  - https://github.com/eclipse-gef/gef-classic/pull/793
+- [x] ~~[154145 - [Palette] PaletteEditPart should use JFace resource manager](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154145)~~ - https://github.com/eclipse-gef/gef-classic/pull/793
 - [157999 - [Tool] Tools need Esc key handler override](https://bugs.eclipse.org/bugs/show_bug.cgi?id=157999)
 - [161486 - [Palette] Performance: Look for ways to lazily initialize palette](https://bugs.eclipse.org/bugs/show_bug.cgi?id=161486)
 - [161491 - [Palette] palette view should update if page in MultiPageEditorPart changes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=161491)
@@ -209,8 +207,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [195800 - [Palette] Should not bind a red icon for the no icon component with palette.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=195800)
 - [197628 - [Palette] Incorrect label in palette when BIDI language is used on Linux](https://bugs.eclipse.org/bugs/show_bug.cgi?id=197628)
 - [200197 - [Palette] Empty space in palette stacks with lots of entries on Linux Redhat](https://bugs.eclipse.org/bugs/show_bug.cgi?id=200197)
-- [x] ~~[205221 - org.eclipse.gef.editparts.ZoomManager does not support turkish properly](https://bugs.eclipse.org/bugs/show_bug.cgi?id=205221)~~
-  - https://github.com/eclipse-gef/gef-classic/pull/794
+- [x] ~~[205221 - org.eclipse.gef.editparts.ZoomManager does not support turkish properly](https://bugs.eclipse.org/bugs/show_bug.cgi?id=205221)~~ - https://github.com/eclipse-gef/gef-classic/pull/794
 - [207053 - The area that triggers auto-scroll is too small](https://bugs.eclipse.org/bugs/show_bug.cgi?id=207053)
 - [209416 - DirectEditManager incorrectly follows EditParts Figure](https://bugs.eclipse.org/bugs/show_bug.cgi?id=209416)
 - [210340 - [Text] Expose Draw2d text API](https://bugs.eclipse.org/bugs/show_bug.cgi?id=210340)
@@ -281,8 +278,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [373168 - Support model objects represented as both connection and non-connection edit parts](https://bugs.eclipse.org/bugs/show_bug.cgi?id=373168)
 - [379512 - [Palette] PaletteEditPart should use a ResourceManager to manage images](https://bugs.eclipse.org/bugs/show_bug.cgi?id=379512)
 - [380586 - ScrollingGraphicalViewer won't scroll automatically when moving nodes outside of viewer's visible area](https://bugs.eclipse.org/bugs/show_bug.cgi?id=380586)
-- [x] ~~[381171 - CreateRequest should extend LocationRequest](https://bugs.eclipse.org/bugs/show_bug.cgi?id=381171)~~
-  - https://github.com/eclipse-gef/gef-classic/pull/795
+- [x] ~~[381171 - CreateRequest should extend LocationRequest](https://bugs.eclipse.org/bugs/show_bug.cgi?id=381171)~~ - https://github.com/eclipse-gef/gef-classic/pull/795
 - [381716 - Zoom In/Out toolbar buttons are not disabled for minimum or maximum Zoom values](https://bugs.eclipse.org/bugs/show_bug.cgi?id=381716)
 - [384966 - BIDI4.2.1 BDL: Base text direction should be controlled for GEF label](https://bugs.eclipse.org/bugs/show_bug.cgi?id=384966)
 - [393514 - DND feedback and a drag event with image cause repaint issues on Windows](https://bugs.eclipse.org/bugs/show_bug.cgi?id=393514)
