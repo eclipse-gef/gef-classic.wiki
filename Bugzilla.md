@@ -66,7 +66,7 @@ Below a list of all open Bugzilla items from the Draw2D, GEF and Zest components
 - [286630 - ScrollPane shows selection handles of selected objects even if object is not visible in viewport](https://bugs.eclipse.org/bugs/show_bug.cgi?id=286630)
 - [297462 - performance issue when creating figures](https://bugs.eclipse.org/bugs/show_bug.cgi?id=297462)
 - [298976 - ArrayIndexOutOfBoundsException during deactivationFigure() of PolylineConnection with PolygonDecoration](https://bugs.eclipse.org/bugs/show_bug.cgi?id=298976)
-- [310723 - FanRouter and ManhattanConnectionRouter need to be adopted to replacement of Ray with Vector.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=310723)
+- [x] ~~[310723 - FanRouter and ManhattanConnectionRouter need to be adopted to replacement of Ray with Vector.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=310723)~~ - https://github.com/eclipse-gef/gef-classic/pull/584
 - [310804 - Printing Labels results in the label's text being bigger than shown in UI.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=310804)
 - [312661 - Shapes slightly dislocated when zoomed or printed](https://bugs.eclipse.org/bugs/show_bug.cgi?id=312661)
 - [325959 - Improvement to Viewport scroll](https://bugs.eclipse.org/bugs/show_bug.cgi?id=325959)
