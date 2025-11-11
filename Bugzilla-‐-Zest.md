@@ -1,6 +1,5 @@
-# Zest
-
 Below a list of all open Zest bugs in Bugzilla, including their initial comment.
+
 ## [Bug 154578 - Connection Bendpoints](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154578)
 
 It would be nice to have connection bendpoints.  Perhaps this can be a connection style.  GEF supports this so it should not be too much work.
@@ -163,6 +162,168 @@ Let me suggest the followin method for the Graph class:
    public GraphItem getItemAt(final int x, final int y) {
        GraphItem result = null;
        final Point point = new Point(x, y);
+       getRootLayer().translateToRelative(point);# [Bug 154578 - Connection Bendpoints](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154578)
+
+It would be nice to have connection bendpoints.  Perhaps this can be a connection style.  GEF supports this so it should not be too much work.
+
+# [Bug 164736 - Add progress report to Horizontal Shift](https://bugs.eclipse.org/bugs/show_bug.cgi?id=164736)
+
+Add the progress support to Horizontal Shift algorithm.
+
+# [Bug 200550 - Reflow form takes too much space in Zest](https://bugs.eclipse.org/bugs/show_bug.cgi?id=200550)
+
+Zest seems to be requesting too much space when used inside a form.  Opening this to investigate.
+
+# [Bug 200833 - DropTargetListener attached to Zest GraphViewer doesn't get event.item set properly](https://bugs.eclipse.org/bugs/show_bug.cgi?id=200833)
+
+Build ID: I20070621-1340
+
+Steps To Reproduce:
+1.  Create a zest GraphViewer
+2.  Attach a DropTargetListener
+3.  Drag an object over the GraphViewer
+
+In the dropTargetListener's dragOver() and drop() methods, the event parameter (of type DropTargetEvent) doesn't have its item field set properly.  This field is null, where in other jface viewers, it is set to the child element of the viewer that is being dragged/dropped over.
+
+I am using the same code snippet to reproduce this as in Bug 200732
+
+
+More information:
+This can be worked around by examining the event.x and event.y and doing a search of the graph's nodes to determine which object is actually being hovered over.  I do something like this, and call setEventItem() before I query event.item:
+
+    private void setEventItem( DropTargetEvent event )
+    {
+        List nodes = viewer.getGraphControl().getNodes();
+
+        for ( Object nodeObj : nodes ) {
+            GraphNode gn = (GraphNode) nodeObj;
+            Point location = gn.getLocation();
+            Dimension size = gn.getSize();
+            Control displayControl = null;
+            org.eclipse.swt.graphics.Point map = 
+                        gn.getDisplay().map( viewer.getControl(),
+                        displayControl, location.x, location.y );
+            if ( (map.x < event.x) && (map.y < event.y) && 
+                 (map.x + size.width > event.x) && 
+                 (map.y + size.height > event.y) ) {
+                event.detail = DND.DROP_COPY;
+                event.item = gn;
+                return;
+            }
+        }
+
+    }
+
+# [Bug 202204 - Remove label size field and associated methods](https://bugs.eclipse.org/bugs/show_bug.cgi?id=202204)
+
+The labelSize field in GraphNode is not used by anyone.  This can be removed.
+
+# [Bug 202543 - Useful public methods in AbstractStructuredGraphViewer not visible in client code](https://bugs.eclipse.org/bugs/show_bug.cgi?id=202543)
+
+Some useful methods, such as addNode, removeNode, addRelationship, removeRelationship (and possibly others, unless they're specifically meant to be non-API) should be made API -- declared in a class/interface in an exported package (e.g., re-declared in GraphViewer). Currently they're not visible to the outside world due to package access restrictions on the plugin.
+
+# [Bug 202849 - Support customization of mouse drag behavior](https://bugs.eclipse.org/bugs/show_bug.cgi?id=202849)
+
+Created attachment 78024
+Proposed changes to support drag support customization.
+
+With a few relatively minor changes, the application could customize the mouse drag behavior, e.g., to support only left-button dragging and creation of connections using the right mouse button. I've attached a patch with the proposed changes (including a few other minor enhancements). I'd be happy with an alternative solution that would accomplish the same. I look forward to your feedback. Thanks!
+
+# [Bug 203894 - Allow connections styles to change after connections have been created](https://bugs.eclipse.org/bugs/show_bug.cgi?id=203894)
+
+Zest connections styles should be changeable after the connections have been created.  Opening to investigate.
+
+# [Bug 213057 - Layout filter does not expose the necessary API](https://bugs.eclipse.org/bugs/show_bug.cgi?id=213057)
+
+When using a layout filter, it is important to get the GraphNode or GraphConnection, however, in Zest the actual layout node / arc are anonymous inner classes.  We need to expose a way to get the node / connection in the filter.
+
+# [Bug 213058 - Connection label is always in the center](https://bugs.eclipse.org/bugs/show_bug.cgi?id=213058)
+
+The connection label is always in the center (between src and dest).  This is fine in most cases, however, sometimes it should be cloesr to one end or another.  A setLabelLocation(double pos), where 0 <= pos <= 1 should suffice.
+
+# [Bug 213548 - Zest Algorithm for resizing nodes ignores the label or text in these nodes.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=213548)
+
+Using 0.5 Zest and 3.2.2 GEF, currently the code responsible for the creation and resizing nodes (width, height) in the layout algorithms (particularly Spring Layout Algorithm) ignores the label or text associated with that node.
+
+This leads to objects / nodes being created or resized whose labels are not longer visible or clearly visible. It would be nice to have the node only resizing to  the smallest or most appropriate size that still allows for the text to be read / visible.
+
+# [Bug 215101 - Add a code snippet to show how to use style providers](https://bugs.eclipse.org/bugs/show_bug.cgi?id=215101)
+
+A code snippet should be added that shows how to use style providers.
+
+# [Bug 216687 - TreeLayout support for fixed node layout on unconstrained canvas size](https://bugs.eclipse.org/bugs/show_bug.cgi?id=216687)
+
+Currently, when laying out nodes under any settings, the TreeLayoutAlgorithm determines node size and layout based on a pre-determined fixed canvas size. It would be very helpful to have tree layout determine ideal size given ideal node size and separation and determine canvas size from that.
+
+Workaround:
+
+Override TreeLayout with:
+
+					protected void preLayoutAlgorithm(InternalNode[] entitiesToLayout,
+							InternalRelationship[] relationshipsToConsider, double x, double y, double width,
+							double height) {
+						int maxDepth = contentProvider.getMaxDepth();
+						int attributeCount = contentProvider.getAttributeCount();
+						super.preLayoutAlgorithm(entitiesToLayout, relationshipsToConsider, x, y,
+								attributeCount * m, [maxDepth] * n);
+					}
+
+But it is difficult to determine max Depth and results are inconsistent.
+
+Build ID: I20071213-1700
+
+Zest: 1.0.0v20071218
+
+# [Bug 222612 - allow to control distance between nodes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=222612)
+
+When using radial, directed and horizontal shift layout managers on large graphs it would be handy to be able to control the minimal distance between nodes. Maybe using a property on LayoutAlgorithm or one of the abstract classes.
+
+# [Bug 224753 - GraphViewer overwrites edge label on bidirectional graphs](https://bugs.eclipse.org/bugs/show_bug.cgi?id=224753)
+
+When GraphViewer is drawing directed connections and a connection exists in both directions, then the labels of the two connections will (may) overlap.
+This was with SpringLayout, and the viewer was created like this:
+
+viewer = new GraphViewer(parent, SWT.NONE);
+viewer.setContentProvider(new ViewContentProvider());
+viewer.setLabelProvider(new ViewLabelProvider());
+viewer.setLayoutAlgorithm(new SpringLayoutAlgorithm(LayoutStyles.NONE));
+viewer.setConnectionStyle(ZestStyles.CONNECTIONS_DIRECTED);
+viewer.setNodeStyle(ZestStyles.NODES_NO_LAYOUT_RESIZE);
+
+# [Bug 227479 - Opportunity to fix the layout in Zest](https://bugs.eclipse.org/bugs/show_bug.cgi?id=227479)
+
+Make it possible to fix the layout in Zest,
+that will prevent users to move the boxes around.
+
+# [Bug 231319 - Extended Zest Tree Layouts to Support Weighted Trees](https://bugs.eclipse.org/bugs/show_bug.cgi?id=231319)
+
+Support is required for weighted tree layouts in zest (and perhaps in a general form Weighted Graphs). That is where the edge length is proportional to a specified weight or distance between nodes. For example such support would allow the display for phylogenetic trees (http://en.wikipedia.org/wiki/Phylogenetic_tree). Support for right-angled connections between nodes would also be required for certain styles of phylogenetic tree. 
+
+The first step would be to extend the GraphConnection class to a WeightedGraphConnection class that has the additional field 'weight' of type double.
+ 
+I propose that there at least 6 (perhaps more) styles of WeightedTreeLayout. 
+
+1) horizontal, straight connections
+2) vertical, straight connections
+3) horizontal, right-angle connections  
+4) vertical, right-angle connections  
+5) radial (see http://en.wikipedia.org/wiki/Image:MyosinUnrootedTree.jpg)
+6) radial, but with a circular connections (see http://en.wikipedia.org/wiki/Image:Tree_of_life_SVG.svg)  
+
+In the case of unrooted trees there would be many ways to draw a single tree. You would need to decide on start point for drawing (a defacto root). In calculating a layout I think that the first step would be to calculate maximum total weight from the root to a leaf node and use this to determine the scaling relative to the size of the display.
+
+# [Bug 237479 - [Zest] Graph.getFigureAt does not work with scaled layers](https://bugs.eclipse.org/bugs/show_bug.cgi?id=237479)
+
+There's a problem with the "find the item under the mouse" snippet. It will work, but not with scaled layouts. 
+The coordinates need to be translated. 
+
+Moreover, why should I care about the figure? In most cases, I need the node. There's no simple way of reaching the node from the figure anyway, since the figures mapping is private.
+
+Let me suggest the followin method for the Graph class:
+
+   public GraphItem getItemAt(final int x, final int y) {
+       GraphItem result = null;
+       final Point point = new Point(x, y);
        getRootLayer().translateToRelative(point);
        final IFigure figureAtPoint = getFigureAt(point.x, point.y);
        if (figureAtPoint != null) {
@@ -171,7 +332,7 @@ Let me suggest the followin method for the Graph class:
        return result;
    }
 
-## [Bug 237630 - [Zest] Fisheye nodes should be removed before applying layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=237630)
+# [Bug 237630 - [Zest] Fisheye nodes should be removed before applying layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=237630)
 
 When using Fisheye nodes, the fisheye figure should be removed before changing the graph layout. 
 Otherwise, this may result in a fisheye figure floating while the graph changes under it.
@@ -183,12 +344,12 @@ fishEyeLayer.removeAll();
 
 At the begining of the applyLayoutInternal() of the Graph class.
 
-## [Bug 237632 - [Zest] Support post layout listeners](https://bugs.eclipse.org/bugs/show_bug.cgi?id=237632)
+# [Bug 237632 - [Zest] Support post layout listeners](https://bugs.eclipse.org/bugs/show_bug.cgi?id=237632)
 
 Suggesting an enhacement: add the ability to add a listener that will receive an event when the layout is complete (after the animation).
 This could be useful for things like centering the graph in the view container, adjusting the zoom, etc.
 
-## [Bug 238835 - computerContainerSize() hard codes minimum size and cannot be overridden](https://bugs.eclipse.org/bugs/show_bug.cgi?id=238835)
+# [Bug 238835 - computerContainerSize() hard codes minimum size and cannot be overridden](https://bugs.eclipse.org/bugs/show_bug.cgi?id=238835)
 
 Build ID: I20080617-2000
 
@@ -216,11 +377,11 @@ It would also be useful to be able to access the private expandGraphLabel member
 
 More information:
 
-## [Bug 239698 - No events dispatched when already selected item clicked again](https://bugs.eclipse.org/bugs/show_bug.cgi?id=239698)
+# [Bug 239698 - No events dispatched when already selected item clicked again](https://bugs.eclipse.org/bugs/show_bug.cgi?id=239698)
 
 When several items are selected, and one of them is clicked, no events are dispatched. Linked views, e.g. a properties view that displays details for the first element of a selection, are not notified and thus cannot be updated. The attached patch moved the last clicked element to the top of the structured selection and dispatches an event.
 
-## [Bug 242918 - Zest does not permit subclassing GraphLabel](https://bugs.eclipse.org/bugs/show_bug.cgi?id=242918)
+# [Bug 242918 - Zest does not permit subclassing GraphLabel](https://bugs.eclipse.org/bugs/show_bug.cgi?id=242918)
 
 Build ID: I20080617-2000
 Similar to bug 154579
@@ -234,7 +395,7 @@ Steps To Reproduce:
 
 I think Zest not only needs the ability to implement custom figures easily, but it should also be easy to modify the existing figures so that we don't need to implement all the common internal chores.
 
-## [Bug 242920 - Zest does not permit easy subclassing of GraphContainer to customize open/close methods](https://bugs.eclipse.org/bugs/show_bug.cgi?id=242920)
+# [Bug 242920 - Zest does not permit easy subclassing of GraphContainer to customize open/close methods](https://bugs.eclipse.org/bugs/show_bug.cgi?id=242920)
 
 Build ID: I20080617-2000
 
@@ -248,7 +409,7 @@ The open/close ActionEvents come from the embedded Clickable object, so the list
 
 Ideally, the event that comes from the GraphContainer will inform the listener of the node that was clicked and the state it's now in (open or closed).
 
-## [Bug 243452 - Zest: creating custom GraphNode's directly by content provider](https://bugs.eclipse.org/bugs/show_bug.cgi?id=243452)
+# [Bug 243452 - Zest: creating custom GraphNode's directly by content provider](https://bugs.eclipse.org/bugs/show_bug.cgi?id=243452)
 
 Build ID: I20080617-2000
 
@@ -258,11 +419,11 @@ It isn't possible to create a custom nodes instead of GraphNode class (i.e. inst
 
 I think this should be possible through ContentProvider ...
 
-## [Bug 244496 - refreshing labels of node does not work](https://bugs.eclipse.org/bugs/show_bug.cgi?id=244496)
+# [Bug 244496 - refreshing labels of node does not work](https://bugs.eclipse.org/bugs/show_bug.cgi?id=244496)
 
 Calling refresh(Object,boolean) on a GraphViewer does not refresh the labels, because the method internalRefresh(Object, boolean) was not overridden. The attached patch fixed that problem.
 
-## [Bug 248242 - [Zest] Incorrect display of graph in RCP app](https://bugs.eclipse.org/bugs/show_bug.cgi?id=248242)
+# [Bug 248242 - [Zest] Incorrect display of graph in RCP app](https://bugs.eclipse.org/bugs/show_bug.cgi?id=248242)
 
 Created attachment 113228
 image of correct and buggy graph display
@@ -324,11 +485,11 @@ MyLabelProvider is a simple implementation of IEntityStyleProvider
 
 ViewContentProvider implements IGraphContentPRovider and returns a hardcoded content.
 
-## [Bug 252987 - keyboard navigation trough graph](https://bugs.eclipse.org/bugs/show_bug.cgi?id=252987)
+# [Bug 252987 - keyboard navigation trough graph](https://bugs.eclipse.org/bugs/show_bug.cgi?id=252987)
 
 We are using Zest to show dependency graph in m2e and users asking to provide keyboard navigation trough the graph. I think it would make sense to implement such feature at the framework level. Thanks.
 
-## [Bug 254584 - Graph constructor style argument passed to Draw2D](https://bugs.eclipse.org/bugs/show_bug.cgi?id=254584)
+# [Bug 254584 - Graph constructor style argument passed to Draw2D](https://bugs.eclipse.org/bugs/show_bug.cgi?id=254584)
 
 I'm trying to initialize a graph using the following line of code
 
@@ -340,7 +501,7 @@ Could not open the editor: Invalid style being set on FigureCanvas
 
 The problem seems to be that Zest is passing the style all the way to draw2d while it shouldn't.
 
-## [Bug 258752 - DirectedGraphLayoutAlgorithm disabled some DirectedGraphLayout functionality](https://bugs.eclipse.org/bugs/show_bug.cgi?id=258752)
+# [Bug 258752 - DirectedGraphLayoutAlgorithm disabled some DirectedGraphLayout functionality](https://bugs.eclipse.org/bugs/show_bug.cgi?id=258752)
 
 Created attachment 120409
 Remove ExtendedDirectedGraphLayout
@@ -355,7 +516,7 @@ If DirectedGraphLayout is used instead of ExtendedDirectedGraphLayout then, for 
 
 I've attached a patch that simply removes ExtendedDirectedGraphLayout, if something more intelligent is wanted let me know.
 
-## [Bug 258902 - Placing a Background Image in ZEST](https://bugs.eclipse.org/bugs/show_bug.cgi?id=258902)
+# [Bug 258902 - Placing a Background Image in ZEST](https://bugs.eclipse.org/bugs/show_bug.cgi?id=258902)
 
 Build ID:  M20080221-1800
 
@@ -366,7 +527,7 @@ How to set a Image to the Background of Zest Graph. This is not possible.
 
 More information:
 
-## [Bug 259212 - CustomFigure in GroupContainers](https://bugs.eclipse.org/bugs/show_bug.cgi?id=259212)
+# [Bug 259212 - CustomFigure in GroupContainers](https://bugs.eclipse.org/bugs/show_bug.cgi?id=259212)
 
 Build ID: 3.3
 
@@ -375,7 +536,7 @@ I can able to place my custom figure on my graph... The Same figure i cant able 
 
 More information:
 
-## [Bug 261662 - interface IEntityStyleProvider pulls in dependency on org.eclipse.ui.workbench](https://bugs.eclipse.org/bugs/show_bug.cgi?id=261662)
+# [Bug 261662 - interface IEntityStyleProvider pulls in dependency on org.eclipse.ui.workbench](https://bugs.eclipse.org/bugs/show_bug.cgi?id=261662)
 
 Build ID: GEF-zest-sdk-3.5.0M4
 
@@ -389,14 +550,14 @@ IEntityStyleProvider is used e.g. in class GraphItemStyler, which in turn is use
 More information:
 I would like to use Zest in a pure SWT/JFace or even Swing application, which should be possible, as there are working examples even in Zest source code (ok, the SimpleSWTExample needs org.eclipse.core.commands and org.eclipse.equinox.common, but that is just the example). When using JFace viewers, IEntityStyleProvider pulls in a dependency on org.eclipse.ui.services.IDisposable, which is contained in plugin/jar org.eclipse.ui.workbench_<version>.jar. Requiring 4MB of code for a single interface qualifies as a bug in may opinion...
 
-## [Bug 264993 - No horizontal placement layout.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=264993)
+# [Bug 264993 - No horizontal placement layout.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=264993)
 
 The horizontal placement of the nodes is removed by manually positioning.
 This does not seem to work properly.
 
 http://www.eclipse.org/newsportal/article.php?id=21488group=eclipse.tools.gef#21488
 
-## [Bug 270922 - Can't edit the GraphNode directly.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=270922)
+# [Bug 270922 - Can't edit the GraphNode directly.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=270922)
 
 Created attachment 130651
 DirectEdit feature for Zest
@@ -405,15 +566,15 @@ There isn't any feature for DirectEdit.
 I have developed the feature for Zest and create a patch.
 (Test it on Vista and Fedora 10)
 
-## [Bug 283179 - Adapt Zest to changes in layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283179)
+# [Bug 283179 - Adapt Zest to changes in layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283179)
 
 In this bug I'll provide changes necessary to use new layout API provided in bug 283083. I've also let myself clean the code a bit (remove commented and unused code, simplified some unnecessarily complex fragments).
 
-## [Bug 283244 - Adapt snippets to new layout API](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283244)
+# [Bug 283244 - Adapt snippets to new layout API](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283244)
 
 New layout API provided in bug 283083 requires some changes in Zest snippets. It's also a good opportunity to give the snippets more meaningful names.
 
-## [Bug 283553 - The JFace API does not apply layouts to nested nodes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283553)
+# [Bug 283553 - The JFace API does not apply layouts to nested nodes](https://bugs.eclipse.org/bugs/show_bug.cgi?id=283553)
 
 I tried to use nested containers with the JFace API in Zest 1.1. But when displaying the nodes, every subnode is presented in a single line.
 
@@ -421,7 +582,7 @@ The same behaviour can be observed with the GraphJFaceSnippet7.java snippet from
 
 My suggestion is twofolds: first, it would be great if there would be a solution to define the sublayouts (if it is possible, then please tell me, how, I couldn't find it); second, if no layout is set to the composite node, the layout of the graph viewer could be applied.
 
-## [Bug 313665 - Some Layout Algorithms Can Place Nodes Outside of Screen Bounds](https://bugs.eclipse.org/bugs/show_bug.cgi?id=313665)
+# [Bug 313665 - Some Layout Algorithms Can Place Nodes Outside of Screen Bounds](https://bugs.eclipse.org/bugs/show_bug.cgi?id=313665)
 
 Noticed when using TreeLayoutAlgorithm and RadialLayoutAlgorithm.
 
@@ -445,7 +606,7 @@ Unfortunately I don't know the context behind the logic used in this function so
 
 If this is the correct fix I believe the code is also broken for the X axis in cases where widthToHeightRatio is < 1.0. A similar fix should be applied there.
 
-## [Bug 314710 - Selection not cleared when node disposed](https://bugs.eclipse.org/bugs/show_bug.cgi?id=314710)
+# [Bug 314710 - Selection not cleared when node disposed](https://bugs.eclipse.org/bugs/show_bug.cgi?id=314710)
 
 When you dispose() a node within the graph, the node could currently remain in the selectedItems list. This causes the SWTException below the next time anyone clicks in the graph.
 
@@ -499,7 +660,7 @@ org.eclipse.swt.SWTException: Widget is disposed
 	at org.eclipse.equinox.launcher.Main.run(Main.java:1407)
 	at org.eclipse.equinox.launcher.Main.main(Main.java:1383)
 
-## [Bug 314819 - Make some methods of GraphContainer public so that it can be extended.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=314819)
+# [Bug 314819 - Make some methods of GraphContainer public so that it can be extended.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=314819)
 
 Created attachment 170310
 patch from git repository for zest.core
@@ -534,7 +695,7 @@ Thanks
 
 phantomjinx
 
-## [Bug 318220 - Zoom combo empty by default, doesn't show current zoom level](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318220)
+# [Bug 318220 - Zoom combo empty by default, doesn't show current zoom level](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318220)
 
 The ZoomContributionViewItem.createCombo() method does not select any item in the combo by default. As a result, if you use ZoomContributionViewItem on a view toolbar, the combo appears blank by default and does not tell you what the current zoom level is.
 
@@ -549,7 +710,7 @@ Since the methods and field are private, you can't workaround by subclassing. In
 	}
   });
 
-## [Bug 318477 - Keyboard navigation broken](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318477)
+# [Bug 318477 - Keyboard navigation broken](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318477)
 
 I've been trying to get basic keyboard navigation (e.g. tabbing) working with Zest. I was surprised to find many of the basics already implemented by draw2d, but unfortunately things aren't working at all in the Zest layer. The two most obvious problems I've found so far:
 
@@ -557,11 +718,11 @@ I've been trying to get basic keyboard navigation (e.g. tabbing) working with Ze
 
  - the ZestRootLayer reorders the nodes and connections when they are highlighted/selected! As a result, the tabbing order changes completely on every selection. If you select a node to start tabbing it gets put at the end of the list - so no matter which node you start with, the next tab exits the view. Needless to say, this is extremely confusing to watch. It's like a list box where every time you select an item it jumps to the bottom of the list.
 
-## [Bug 318481 - Accessibility support](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318481)
+# [Bug 318481 - Accessibility support](https://bugs.eclipse.org/bugs/show_bug.cgi?id=318481)
 
 Zest is missing support for accessbility. The bug I just filed for keyboard support is a good example, but there is no support for high-contrast displays and there seem to be other issues blocking screen readers. Zest should be comparable to GEF editors in this regard.
 
-## [Bug 319391 - Running Zest on multiple displays can cause thread access exceptions](https://bugs.eclipse.org/bugs/show_bug.cgi?id=319391)
+# [Bug 319391 - Running Zest on multiple displays can cause thread access exceptions](https://bugs.eclipse.org/bugs/show_bug.cgi?id=319391)
 
 Build Identifier: 1.1
 
@@ -574,11 +735,11 @@ Steps to Reproduce:
 2.Using a view that includes a graph viewer I get the exception firing as part of createPartControl
 3.
 
-## [Bug 322054 - "Select All" does not work correctly](https://bugs.eclipse.org/bugs/show_bug.cgi?id=322054)
+# [Bug 322054 - "Select All" does not work correctly](https://bugs.eclipse.org/bugs/show_bug.cgi?id=322054)
 
 After pressing &#8984;A in a focussed GraphViewer all nodes are drawn as if they have just become selected. However, the selection provider of the GraphViewer does not notify its listeners that the nodes have been selected.
 
-## [Bug 324301 - Label position incorrect for curved connections](https://bugs.eclipse.org/bugs/show_bug.cgi?id=324301)
+# [Bug 324301 - Label position incorrect for curved connections](https://bugs.eclipse.org/bugs/show_bug.cgi?id=324301)
 
 Build Identifier: M20090917-0800
 
@@ -586,7 +747,7 @@ The position of Labels in curved connections is not at the midpoint where it sho
 
 Reproducible: Always
 
-## [Bug 352468 - SpaceTreeLayoutAlgorithm is hard to extend](https://bugs.eclipse.org/bugs/show_bug.cgi?id=352468)
+# [Bug 352468 - SpaceTreeLayoutAlgorithm is hard to extend](https://bugs.eclipse.org/bugs/show_bug.cgi?id=352468)
 
 So, for a project we're working on, we needed to extend SpaceTreeLayoutAlgorithm so that it wouldn't break if the tree to be built would be much larger than the graph it's built in and we also needed the algorithm to calculate the trees optimal size before laying all the nodes out. For this we needed to change the following methods: 
 *moveNodeForward
@@ -597,14 +758,14 @@ So, for a project we're working on, we needed to extend SpaceTreeLayoutAlgorithm
 But it's all fairly impossible to do with all those private inner classes. 
 So, what I'm asking is that could all this be a little more open to other classes and packages?
 
-## [Bug 369357 - [jface] Zooming does not work when custom anchors used.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=369357)
+# [Bug 369357 - [jface] Zooming does not work when custom anchors used.](https://bugs.eclipse.org/bugs/show_bug.cgi?id=369357)
 
 If I set a custom anchor in selfStyleConnection, then, zooming does not work properly.
 It seems that scaling is not applied to the coords the anchor is set to after zooming (in/out).
 
 I will append an example to reproduce this.
 
-## [Bug 382791 - Infinite loop in zest grid layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=382791)
+# [Bug 382791 - Infinite loop in zest grid layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=382791)
 
 Build Identifier: Version: 3.7.2 Build id: M20120208-0800
 
@@ -627,11 +788,11 @@ Reproducible: Didn't try
 Steps to Reproduce:
 1.  It occurred upon launching eclipse when it opened a view containing a zest graph from the previous session. It appears the graph had no content.  (zero nodes or connections.)
 
-## [Bug 399765 - Make getGraphItem(IFigure figure) public](https://bugs.eclipse.org/bugs/show_bug.cgi?id=399765)
+# [Bug 399765 - Make getGraphItem(IFigure figure) public](https://bugs.eclipse.org/bugs/show_bug.cgi?id=399765)
 
 In order to support some hover functionality over the nodes and connections I need to know the GraphItem under the mouse. It seems that exposing the 'GraphItem getGraphItem(IFigure figure)' as public will allow me to do so efficiently.
 
-## [Bug 426113 - [Layout] Avoid overlapping nodes when applying a layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=426113)
+# [Bug 426113 - [Layout] Avoid overlapping nodes when applying a layout](https://bugs.eclipse.org/bugs/show_bug.cgi?id=426113)
 
 Created attachment 239133
 File showing the layout problem with a large number of nodes
@@ -642,14 +803,14 @@ Currently the layouts (e.g. radial, see screenshot) tries to put everything in t
 
 Is this solvable in some way?
 
-## [Bug 486025 - Zest custom tooltip for nodes displayed incorrectly in a separate window](https://bugs.eclipse.org/bugs/show_bug.cgi?id=486025)
+# [Bug 486025 - Zest custom tooltip for nodes displayed incorrectly in a separate window](https://bugs.eclipse.org/bugs/show_bug.cgi?id=486025)
 
 Created attachment 259233
 Tooltip displayed incorrectly
 
 We use a custom figure (which extends org.eclipse.draw2d.Figure) with a couple of labels as a tooltip for the Zest Graph nodes. It works in the Eclipse main window, tooltips are displayed correctly. As soon as a user moves the Zest graph to a separate window all tooltips are displayed behind the window, see attachment.
 
-## [Bug 488017 - GraphConnection.GraphLayoutConnection setBendpoints not implemented](https://bugs.eclipse.org/bugs/show_bug.cgi?id=488017)
+# [Bug 488017 - GraphConnection.GraphLayoutConnection setBendpoints not implemented](https://bugs.eclipse.org/bugs/show_bug.cgi?id=488017)
 
 Hi ZEST experts,
 
@@ -664,7 +825,7 @@ Is there a reason why this is not implemented? Would it be much work? I am willi
 With best regards,
 Tobias
 
-## [Bug 488869 - Zest Graphconection setCurveDepth NPE on dispose](https://bugs.eclipse.org/bugs/show_bug.cgi?id=488869)
+# [Bug 488869 - Zest Graphconection setCurveDepth NPE on dispose](https://bugs.eclipse.org/bugs/show_bug.cgi?id=488869)
 
 Created attachment 260052
 Simple test class for reproducing the exception
@@ -707,7 +868,7 @@ Exception in thread "main" java.lang.NullPointerException
 	at org.eclipse.swt.widgets.Widget.release(Widget.java:822)
 	at org.eclipse.swt.widgets.Composite.releaseChildren(Composite.java:891)
 
-## [Bug 496379 - NPE when disposing Zest graph with connection inside a container](https://bugs.eclipse.org/bugs/show_bug.cgi?id=496379)
+# [Bug 496379 - NPE when disposing Zest graph with connection inside a container](https://bugs.eclipse.org/bugs/show_bug.cgi?id=496379)
 
 I am using Zest containers to visualize state graphs.
 In my special case when the graph is disposed and all the widgets get disposed too, a NPE is thrown for each connection that is disposed.
@@ -722,13 +883,13 @@ The connectionFigure is removed from its parent, which leads to the NPE when try
 
 Thanks for taking a look at it.
 
-## [Bug 498198 - NaN in SpringLayoutAlgorithm.computeForces(...)](https://bugs.eclipse.org/bugs/show_bug.cgi?id=498198)
+# [Bug 498198 - NaN in SpringLayoutAlgorithm.computeForces(...)](https://bugs.eclipse.org/bugs/show_bug.cgi?id=498198)
 
 In computeForces(...), distance_sq can be 0 due to a wrong order of statements, which results in NaN forces in the following divisions by distance_sq. As a result, the algorithm sometimes places all nodes at (0, 0). 
 
 This problem was fixed when the code was revised for GEF4 Zest, but is still present in GEF 3/Zest 1.
 
-## [Bug 516482 - Zest based Graphical UIs not styled correctly in Dark Theme](https://bugs.eclipse.org/bugs/show_bug.cgi?id=516482)
+# [Bug 516482 - Zest based Graphical UIs not styled correctly in Dark Theme](https://bugs.eclipse.org/bugs/show_bug.cgi?id=516482)
 
 Test based Graphical UIs are not styled correclty in the Dark Theme of Eclipse.
 The canvas is still light white and not dark.
@@ -746,7 +907,7 @@ Graph {
 would be sufficient at least to make the canvas dark.
 Do you still fix such things in legacy?
 
-## [Bug 551524 - ScrollableThumbnail behaves wrong on macOS](https://bugs.eclipse.org/bugs/show_bug.cgi?id=551524)
+# [Bug 551524 - ScrollableThumbnail behaves wrong on macOS](https://bugs.eclipse.org/bugs/show_bug.cgi?id=551524)
 
 Created attachment 280050
 Wrong display in outline
@@ -755,7 +916,6 @@ We use ScrollableThumbnail to display that in the outline view for a org.eclipse
 
 On macOS 10.14 we see the content of that graph multiple times.
 
-## [Bug 154745 - Investigate support for improved connection rendering in nested viewer](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154745)
+# [Bug 154745 - Investigate support for improved connection rendering in nested viewer](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154745)
 
 The arcs in the nested viewer cover the nodes and often look out of place.  Since this is a nested viewer this is not an easy thing to fix.  I am opening this bug report to discus solutions to this problem and experiment with ideas.
-
