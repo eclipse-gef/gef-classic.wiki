@@ -162,7 +162,7 @@ Let me suggest the followin method for the Graph class:
    public GraphItem getItemAt(final int x, final int y) {
        GraphItem result = null;
        final Point point = new Point(x, y);
-       getRootLayer().translateToRelative(point);# [Bug 154578 - Connection Bendpoints](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154578)
+       getRootLayer().translateToRelative(point); [Bug 154578 - Connection Bendpoints](https://bugs.eclipse.org/bugs/show_bug.cgi?id=154578)
 
 It would be nice to have connection bendpoints.  Perhaps this can be a connection style.  GEF supports this so it should not be too much work.
 
