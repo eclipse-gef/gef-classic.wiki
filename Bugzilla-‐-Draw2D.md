@@ -878,6 +878,8 @@ We need to provide the necessary support to ScaledGraphics / SWTGraphics to set 
 
 Background gradients are supported by SWT, but GEF does not support them properly. We need to confirm but I think that SWTGraphics supports gradient but ScaledGraphics does not. And we need ScaledGraphics and zoom and printing support. See Bug 132361 and Bug 184651 and Bug 167461
 
+https://github.com/eclipse-gef/gef-classic/pull/901
+
 # [Bug 250255 - LightweightSystem#setUpdateManager does't dispose old UpdateManager](https://bugs.eclipse.org/bugs/show_bug.cgi?id=250255)
 
 Build ID: M20080911-1700
@@ -1988,7 +1990,7 @@ Steps to reproduce:
 
 Sometimes it does not happen at the first try.
 
-# [Bug 442442 - Deprecate ScaledGraphics, make native scaling the default](https://bugs.eclipse.org/bugs/show_bug.cgi?id=442442)
+# [~~Bug 442442 - Deprecate ScaledGraphics, make native scaling the default~~](https://bugs.eclipse.org/bugs/show_bug.cgi?id=442442)
 
 According to SWT FAQ, Advanced Graphics is supported by SWT in the following cases:
 - SWT for Windows uses GDI+ for advanced graphics, which is installed on Windows XP and newer. Windows 2000 users can download and install a Microsoft package containing GDI+.
@@ -1998,6 +2000,8 @@ According to SWT FAQ, Advanced Graphics is supported by SWT in the following cas
 It seems this holds for all Luna supported platforms (http://www.eclipse.org/projects/project-plan.php?planurl=eclipse/development/plans/eclipse_project_plan_4_4.xml#target_environments).
 
 As such, there does not seem to be need for an explicit ScaledGraphics anymore, as SWTGraphics could instead be used. We should thus deprecate ScaledGraphics and replace its usages with direct scaling of the underlying SWTGraphics.
+
+> Fixed via https://github.com/eclipse-gef/gef-classic/pull/901
 
 # [Bug 443407 - Editor's background is dark when using with dark theme in Eclipse Luna](https://bugs.eclipse.org/bugs/show_bug.cgi?id=443407)
 
