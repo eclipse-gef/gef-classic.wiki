@@ -1754,7 +1754,7 @@ Steps To Reproduce:
 More information:
 After running a usability test on Rational Requirements Composer most people missed the scroll bars within a palette section.
 
-# [Bug 267462 - Add level-of-detail support to rendering pipeline](https://bugs.eclipse.org/bugs/show_bug.cgi?id=267462)
+# [~~Bug 267462 - Add level-of-detail support to rendering pipeline~~](https://bugs.eclipse.org/bugs/show_bug.cgi?id=267462)
 
 Build ID: I20081211-1908
 
@@ -1781,6 +1781,8 @@ It could be:
 - the real world resolution, in pixels/inch (combination of zoom level, and Device.getDPI()'s resolution)
 
 Anyone have thoughts on this?  Useful?  Priority?  Preference of implementation?  Other ideas of how it could be used?
+
+> Fixed via https://github.com/eclipse-gef/gef-classic/pull/926
 
 # [Bug 273465 - BIDI3.5:HCG_Inconsistent project text direction](https://bugs.eclipse.org/bugs/show_bug.cgi?id=273465)
 
