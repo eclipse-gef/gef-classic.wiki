@@ -1029,8 +1029,8 @@ If you grab the shape on the right side (or use the accessibility handles to mov
 
 I think what needs to be done is that the DefaultRangeModel's maximum value needs to be changed.  I played with changing the bounds of the viewport content's, but I couldn't get this to work.
 
-# [Bug 172463 - ZoomManager#zoomTo(Rectangle) has an empty implementation](https://bugs.eclipse.org/bugs/show_bug.cgi?id=172463)
-
+# ~~[Bug 172463 - ZoomManager#zoomTo(Rectangle) has an empty implementation](https://bugs.eclipse.org/bugs/show_bug.cgi?id=172463)~~
+~~
 Build ID: M20060921-0945
 
 Steps To Reproduce:
@@ -1043,7 +1043,10 @@ Steps To Reproduce:
 
 
 More information:
-The ZoomManager#zoomTo(Rectangle) method is a very useful method when attempting to write a zoom-to-selection action (the action would then consist of simply finding the bounding box, and calling ZoomManager#zoomTo(Rectangle))
+The ZoomManager#zoomTo(Rectangle) method is a very useful method when attempting to write a zoom-to-selection action (the action would then consist of simply finding the bounding box, and calling ZoomManager#zoomTo(Rectangle))~~
+
+> Implemented in PR: https://github.com/eclipse-gef/gef-classic/pull/923
+
 
 # [Bug 173895 - SelectionAction returns wrong selection on part switches](https://bugs.eclipse.org/bugs/show_bug.cgi?id=173895)
 
